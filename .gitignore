@@ -1,0 +1,12 @@
+# Build artifacts
+*.exe
+*.dll
+*.o
+*.a
+*.out
+
+# Local user config & temporary files
+config.json
+*.tmp
+.DS_Store
+Thumbs.db
