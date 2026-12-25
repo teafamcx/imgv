@@ -35,3 +35,16 @@ go build -ldflags="-H=windowsgui -s -w" -o imgv-edit.exe ./cmd/imgv-edit
   - ※WIC に WebP エンコーダがない環境では、同じフォルダまたは `PATH` 上の `cwebp.exe` を自動検出して変換します
 - **一括バッチ変換**: 複数ファイル・フォルダを追加して一括リサイズ・変換
 
+## MSI インストーラーのビルド (WiX v4/v5)
+
+管理者権限不要（`perUser`: `%LOCALAPPDATA%\Programs\imgv`）の MSI インストーラーを生成できます。
+
+```powershell
+# 初回のみ WiX Toolset CLI (v5) と UI 拡張を導入
+dotnet tool install --global wix --version 5.0.2
+wix extension add -g WixToolset.UI.wixext/5.0.2
+
+# ビルド（dist/imgv-<version>-x64.msi と .sha256 を出力）
+pwsh -NoProfile -ExecutionPolicy Bypass -File installer\build_msi.ps1 -Version 0.1.0
+```
+

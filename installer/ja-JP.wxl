@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated with AI assistance (Gemini Helium (Medium)). -->
+<WixLocalization Culture="ja-JP" Codepage="932" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="FeatureMainTitle" Value="imgv 本体 (imgv / imgv-edit)" />
+  <String Id="FeatureMainDesc" Value="imgv ビューア本体、imgv-edit 編集ツール、およびスタートメニューショートカットをインストールします。" />
+  <String Id="FeatureOpenWithTitle" Value="「プログラムから開く」へ登録" />
+  <String Id="FeatureOpenWithDesc" Value="JPEG / PNG / BMP / GIF / TIFF / ICO / WebP / AVIF / ZIP / CBZ を Windows の「プログラムから開く」候補に登録します（既定アプリは変更しません）。" />
+  <String Id="FeatureContextMenuTitle" Value="エクスプローラー右クリックメニュー" />
+  <String Id="FeatureContextMenuDesc" Value="画像ファイルに「imgv で開く」「imgv-edit で編集」、フォルダに「imgv で開く」を追加します。" />
+</WixLocalization>

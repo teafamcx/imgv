@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated with AI assistance (Gemini Helium (Medium)). -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="imgv"
+           Manufacturer="teafamcx"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="A8E3C1D4-7B2F-4E9A-9D1C-5F6B8E2A4C70"
+           Scope="perUser"
+           Language="1041"
+           Codepage="932">
+
+    <SummaryInformation Description="imgv - 軽量ネイティブイメージビューア &amp; imgv-edit"
+                        Manufacturer="teafamcx" />
+
+    <MajorUpgrade DowngradeErrorMessage="新しいバージョンの imgv が既にインストールされています。" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Feature tree UI -->
+    <ui:WixUI Id="WixUI_FeatureTree" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLDIR" Name="imgv" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="imgv" />
+    </StandardDirectory>
+
+    <!-- Core application files -->
+    <ComponentGroup Id="CoreComponents" Directory="INSTALLDIR">
+      <Component Id="CmpImgvExe" Guid="1F4B2C3D-8E5A-4B1C-A2D3-9E0F1A2B3C4D">
+        <RegistryValue Root="HKCU" Key="Software\imgv" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+        <File Id="FileImgvExe" Source="$(var.RepoRoot)\imgv.exe" />
+      </Component>
+
+      <Component Id="CmpImgvEditExe" Guid="2F4B2C3D-8E5A-4B1C-A2D3-9E0F1A2B3C4E">
+        <RegistryValue Root="HKCU" Key="Software\imgv" Name="InstalledEdit" Type="integer" Value="1" KeyPath="yes" />
+        <File Id="FileImgvEditExe" Source="$(var.RepoRoot)\imgv-edit.exe" />
+      </Component>
+
+      <Component Id="CmpReadme" Guid="3F4B2C3D-8E5A-4B1C-A2D3-9E0F1A2B3C4F">
+        <RegistryValue Root="HKCU" Key="Software\imgv" Name="InstalledDocs" Type="integer" Value="1" KeyPath="yes" />
+        <File Id="FileReadme" Source="$(var.RepoRoot)\README.md" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Start Menu Shortcuts -->
+    <ComponentGroup Id="ShortcutComponents" Directory="AppMenuFolder">
+      <Component Id="CmpStartMenu" Guid="4F4B2C3D-8E5A-4B1C-A2D3-9E0F1A2B3C50">
+        <Shortcut Id="ScImgv"
+                  Name="imgv"
+                  Description="軽量ネイティブイメージビューア"
+                  Target="[INSTALLDIR]imgv.exe"
+                  WorkingDirectory="INSTALLDIR" />
+        <Shortcut Id="ScImgvEdit"
+                  Name="imgv-edit"
+                  Description="トリミング・リサイズ・形式変換ツール"
+                  Target="[INSTALLDIR]imgv-edit.exe"
+                  WorkingDirectory="INSTALLDIR" />
+        <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\imgv" Name="StartMenuShortcuts" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Open With / Default Apps registration (HKCU) -->
+    <ComponentGroup Id="OpenWithComponents" Directory="INSTALLDIR">
+      <Component Id="CmpOpenWith" Guid="5F4B2C3D-8E5A-4B1C-A2D3-9E0F1A2B3C51">
+        <RegistryValue Root="HKCU" Key="Software\Classes\imgv.ImageFile" Value="imgv 画像ファイル" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\imgv.ImageFile\DefaultIcon" Value="&quot;[INSTALLDIR]imgv.exe&quot;,0" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\imgv.ImageFile\shell\open\command" Value="&quot;[INSTALLDIR]imgv.exe&quot; &quot;%1&quot;" Type="string" />
+
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe" Name="FriendlyAppName" Value="imgv" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\shell\open\command" Value="&quot;[INSTALLDIR]imgv.exe&quot; &quot;%1&quot;" Type="string" />
+
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".jpg" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".png" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".bmp" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".gif" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".tif" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".tiff" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".ico" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".webp" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".avif" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".zip" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\imgv.exe\SupportedTypes" Name=".cbz" Value="" Type="string" />
+
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities" Name="ApplicationName" Value="imgv" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities" Name="ApplicationDescription" Value="軽量ネイティブイメージビューア" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".jpg" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".jpeg" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".png" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".bmp" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".gif" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".tif" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".tiff" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".ico" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".webp" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".avif" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".zip" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\imgv\Capabilities\FileAssociations" Name=".cbz" Value="imgv.ImageFile" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\RegisteredApplications" Name="imgv" Value="Software\imgv\Capabilities" Type="string" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Explorer context menu (HKCU) -->
+    <ComponentGroup Id="ContextMenuComponents" Directory="INSTALLDIR">
+      <Component Id="CmpContextMenu" Guid="6F4B2C3D-8E5A-4B1C-A2D3-9E0F1A2B3C52">
+        <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\image\shell\imgv_open" Value="imgv で開く" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\image\shell\imgv_open" Name="Icon" Value="&quot;[INSTALLDIR]imgv.exe&quot;,0" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\image\shell\imgv_open\command" Value="&quot;[INSTALLDIR]imgv.exe&quot; &quot;%1&quot;" Type="string" />
+
+        <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\image\shell\imgv_edit" Value="imgv-edit で編集" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\image\shell\imgv_edit" Name="Icon" Value="&quot;[INSTALLDIR]imgv-edit.exe&quot;,0" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\SystemFileAssociations\image\shell\imgv_edit\command" Value="&quot;[INSTALLDIR]imgv-edit.exe&quot; &quot;%1&quot;" Type="string" />
+
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\shell\imgv_open" Value="imgv で開く" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\shell\imgv_open" Name="Icon" Value="&quot;[INSTALLDIR]imgv.exe&quot;,0" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Directory\shell\imgv_open\command" Value="&quot;[INSTALLDIR]imgv.exe&quot; &quot;%1&quot;" Type="string" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="FeatureMain"
+             Title="!(loc.FeatureMainTitle)"
+             Description="!(loc.FeatureMainDesc)"
+             Level="1"
+             AllowAbsent="no">
+      <ComponentGroupRef Id="CoreComponents" />
+      <ComponentGroupRef Id="ShortcutComponents" />
+
+      <Feature Id="FeatureOpenWith"
+               Title="!(loc.FeatureOpenWithTitle)"
+               Description="!(loc.FeatureOpenWithDesc)"
+               Level="1">
+        <ComponentGroupRef Id="OpenWithComponents" />
+      </Feature>
+
+      <Feature Id="FeatureContextMenu"
+               Title="!(loc.FeatureContextMenuTitle)"
+               Description="!(loc.FeatureContextMenuDesc)"
+               Level="1">
+        <ComponentGroupRef Id="ContextMenuComponents" />
+      </Feature>
+    </Feature>
+
+  </Package>
+</Wix>
