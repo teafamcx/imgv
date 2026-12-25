@@ -1194,6 +1194,9 @@ func (a *App) hitTestGrid(mx, my int) int {
 
 func (a *App) hitTestFilmstrip(mx int) int {
 	fx := float32(mx) + a.filmScrollX
+	if fx < 0 {
+		return -1
+	}
 	idx := int(fx / 84)
 	if idx < 0 || idx >= a.src.Count() {
 		return -1

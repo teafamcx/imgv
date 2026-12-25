@@ -1,0 +1,70 @@
+=== RUN   TestCanvasRect
+--- PASS: TestCanvasRect (0.00s)
+=== RUN   TestEffectiveZoomAndRotation
+--- PASS: TestEffectiveZoomAndRotation (0.00s)
+=== RUN   TestZoomAtAndClamping
+--- PASS: TestZoomAtAndClamping (0.00s)
+=== RUN   TestFilmstripScrollAndHitTest
+--- PASS: TestFilmstripScrollAndHitTest (0.00s)
+=== RUN   TestGridLayoutAndHitTest
+--- PASS: TestGridLayoutAndHitTest (0.00s)
+=== RUN   TestFormatBytesAndResetTransform
+--- PASS: TestFormatBytesAndResetTransform (0.00s)
+PASS
+ok  	imgv/internal/app	0.438s
+=== RUN   TestNormalizeTrigger
+--- PASS: TestNormalizeTrigger (0.00s)
+=== RUN   TestResolveAndConflicts
+--- PASS: TestResolveAndConflicts (0.00s)
+=== RUN   TestSaveAndLoad
+--- PASS: TestSaveAndLoad (0.01s)
+PASS
+ok  	imgv/internal/config	0.212s
+=== RUN   TestComputeResizeDimensions
+--- PASS: TestComputeResizeDimensions (0.00s)
+=== RUN   TestComputeOutputPath
+--- PASS: TestComputeOutputPath (0.00s)
+=== RUN   TestJPEGExifStripAndInject
+--- PASS: TestJPEGExifStripAndInject (0.00s)
+PASS
+ok  	imgv/internal/editor	0.242s
+=== RUN   TestNaturalLess
+--- PASS: TestNaturalLess (0.00s)
+=== RUN   TestOpenArchiveOnDemand
+--- PASS: TestOpenArchiveOnDemand (0.01s)
+=== RUN   TestLRUCacheEviction
+--- PASS: TestLRUCacheEviction (0.00s)
+PASS
+ok  	imgv/internal/media	0.192s
+?   	imgv/internal/native	[no test files]
+?   	imgv/internal/winutil	[no test files]
+=== RUN   TestConfigNormalizeAndAliases
+--- PASS: TestConfigNormalizeAndAliases (0.00s)
+=== RUN   TestConfigFormatVKTrigger
+--- PASS: TestConfigFormatVKTrigger (0.00s)
+=== RUN   TestConfigDisplayAndDefaultEditorBinding
+--- PASS: TestConfigDisplayAndDefaultEditorBinding (0.00s)
+=== RUN   TestConfigReplaceAndCorruptFallback
+--- PASS: TestConfigReplaceAndCorruptFallback (0.01s)
+=== RUN   TestEditorResizeAndAspectRatio
+--- PASS: TestEditorResizeAndAspectRatio (0.00s)
+=== RUN   TestEditorOutputPathRules
+--- PASS: TestEditorOutputPathRules (0.00s)
+=== RUN   TestEditorExifPreserveStripAndBigEndianReset
+--- PASS: TestEditorExifPreserveStripAndBigEndianReset (0.00s)
+=== RUN   TestMediaFormatsAndNaturalSort
+--- PASS: TestMediaFormatsAndNaturalSort (0.00s)
+=== RUN   TestMediaSourceFolderResortAndRefresh
+--- PASS: TestMediaSourceFolderResortAndRefresh (0.01s)
+=== RUN   TestMediaSourceArchiveAndErrors
+--- PASS: TestMediaSourceArchiveAndErrors (0.01s)
+=== RUN   TestMediaLRUCacheOperations
+--- PASS: TestMediaLRUCacheOperations (0.00s)
+=== RUN   TestMediaParseExifEndiannessAndInvalid
+--- PASS: TestMediaParseExifEndiannessAndInvalid (0.00s)
+=== RUN   TestPipelineTransformAndFormatConversion
+--- PASS: TestPipelineTransformAndFormatConversion (0.18s)
+=== RUN   TestPipelineRunBatchAndCancel
+--- PASS: TestPipelineRunBatchAndCancel (0.04s)
+PASS
+ok  	imgv/tests	0.684s
