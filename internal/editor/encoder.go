@@ -3,7 +3,7 @@ package editor
 
 /*
 #cgo CXXFLAGS: -std=c++17 -O2 -DUNICODE -D_UNICODE
-#cgo LDFLAGS: -ld2d1 -ldwrite -lwindowscodecs -lole32 -loleaut32 -luuid -lshell32 -lshlwapi -lcomctl32 -lgdi32 -luser32 -static-libstdc++ -static-libgcc
+#cgo LDFLAGS: -ld2d1 -ldwrite -lwindowscodecs -lole32 -loleaut32 -luuid -lshell32 -lshlwapi -lcomctl32 -lgdi32 -luser32 -static-libstdc++ -static-libgcc -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic
 #include "native_edit_ui.h"
 #include <stdlib.h>
 */

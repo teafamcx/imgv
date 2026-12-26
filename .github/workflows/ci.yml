@@ -81,6 +81,20 @@ jobs:
           $env:CGO_ENABLED = "1"
           pwsh -NoProfile -ExecutionPolicy Bypass -File installer\build_msi.ps1 -Version "${{ inputs.version }}" -SkipTests
 
+      - name: Verify no MinGW runtime DLL dependencies
+        run: |
+          $forbidden = @("libwinpthread", "libstdc++", "libgcc_s")
+          foreach ($exe in @("imgv.exe", "imgv-edit.exe")) {
+            $deps = objdump -p $exe | Select-String "DLL Name:"
+            Write-Host "=== $exe DLL dependencies ==="
+            $deps | ForEach-Object { Write-Host "  $($_.Line.Trim())" }
+            foreach ($f in $forbidden) {
+              if ($deps -match $f) {
+                throw "$exe unexpectedly depends on MinGW DLL matching '$f'"
+              }
+            }
+          }
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
