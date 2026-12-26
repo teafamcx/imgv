@@ -1,0 +1,87 @@
+# Generated with AI assistance (Gemini Helium (Medium)).
+name: CI Test Build (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "MSI version number (e.g. 0.1.0)"
+        required: true
+        default: "0.1.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up MinGW-w64 (g++)
+        run: |
+          if (Get-Command g++ -ErrorAction SilentlyContinue) {
+            Write-Host "g++ found: $((Get-Command g++).Source)"
+            exit 0
+          }
+          $candidates = @(
+            "C:\msys64\mingw64\bin",
+            "C:\ProgramData\mingw64\mingw64\bin"
+          )
+          foreach ($dir in $candidates) {
+            if (Test-Path (Join-Path $dir "g++.exe")) {
+              "$dir" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+              Write-Host "Added $dir to PATH"
+              exit 0
+            }
+          }
+          Write-Host "Installing mingw via choco..."
+          choco install mingw -y --no-progress
+          "C:\ProgramData\mingw64\mingw64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Set up .NET & WiX v5.0.2
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install WiX CLI v5.0.2 and UI extension
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          $wix = Join-Path $env:USERPROFILE ".dotnet\tools\wix.exe"
+          & $wix extension add -g WixToolset.UI.wixext/5.0.2
+          "$env:USERPROFILE\.dotnet\tools" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Run unit tests
+        run: |
+          $env:CGO_ENABLED = "1"
+          go test -v -count=1 ./internal/... ./tests/... | Tee-Object -FilePath go_test_output.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build executables and MSI installer
+        run: |
+          $env:CGO_ENABLED = "1"
+          pwsh -NoProfile -ExecutionPolicy Bypass -File installer\build_msi.ps1 -Version "${{ inputs.version }}" -SkipTests
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: imgv-${{ inputs.version }}-win-x64
+          retention-days: 30
+          path: |
+            imgv.exe
+            imgv-edit.exe
+            dist/imgv-${{ inputs.version }}-x64.msi
+            dist/imgv-${{ inputs.version }}-x64.msi.sha256
+            go_test_output.txt
