@@ -3,7 +3,7 @@ package winutil
 
 /*
 #cgo CXXFLAGS: -std=c++17 -O2 -DUNICODE -D_UNICODE
-#cgo LDFLAGS: -lcomdlg32 -lcomctl32 -lshell32 -lole32 -luuid -lgdi32 -luser32 -static-libstdc++ -static-libgcc -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic
+#cgo LDFLAGS: -lcomdlg32 -lcomctl32 -lshell32 -lole32 -luuid -lgdi32 -luser32 -static -static-libstdc++ -static-libgcc
 #include "win_dialogs.h"
 #include <stdlib.h>
 #include <string.h>
