@@ -89,7 +89,7 @@ jobs:
             Write-Host "=== $exe DLL dependencies ==="
             $deps | ForEach-Object { Write-Host "  $($_.Line.Trim())" }
             foreach ($f in $forbidden) {
-              if ($deps -match $f) {
+              if ($deps -match [regex]::Escape($f)) {
                 throw "$exe unexpectedly depends on MinGW DLL matching '$f'"
               }
             }
