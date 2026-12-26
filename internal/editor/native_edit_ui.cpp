@@ -488,7 +488,7 @@ static HRESULT ensure_rt(void) {
     UINT32 w = rc.right > rc.left ? (UINT32)(rc.right - rc.left) : 1;
     UINT32 h = rc.bottom > rc.top ? (UINT32)(rc.bottom - rc.top) : 1;
     HRESULT hr = g_d2d->CreateHwndRenderTarget(
-        D2D1::RenderTargetProperties(D2D1_RENDER_TARGET_TYPE_DEFAULT, D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)),
+        D2D1::RenderTargetProperties(D2D1_RENDER_TARGET_TYPE_DEFAULT, D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), 96.0f, 96.0f),
         D2D1::HwndRenderTargetProperties(g_canvas, D2D1::SizeU(w, h)),
         &g_rt
     );
