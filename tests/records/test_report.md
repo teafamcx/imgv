@@ -6,11 +6,11 @@
 
 | 項目 | 値 |
 |---|---|
-| 実行日時 | 2026-12-26 02:06:26 +09:00 |
+| 実行日時 | 2026-12-26 16:07:15 +09:00 |
 | Go バージョン | `go version go1.27.5 windows/amd64` |
 | OS | Microsoft Windows NT 10.0.26300.0 |
 | 総合結果 | **PASS** |
-| テスト件数 | PASS: **29** / FAIL: **0** |
+| テスト件数 | PASS: **30** / FAIL: **0** |
 | バイナリ (ビューア) | `imgv.exe` (3.55 MB / 3719680 bytes) |
 | バイナリ (編集ツール) | `imgv-edit.exe` (2.67 MB / 2796032 bytes) |
 | 生ログ | [go_test_output.txt](./go_test_output.txt) |
@@ -21,6 +21,7 @@
 |---|---|---:|
 | `TestCanvasRect` | **PASS** | 0.00s |
 | `TestEffectiveZoomAndRotation` | **PASS** | 0.00s |
+| `TestEffectiveZoomFitModes` | **PASS** | 0.00s |
 | `TestZoomAtAndClamping` | **PASS** | 0.00s |
 | `TestFilmstripScrollAndHitTest` | **PASS** | 0.00s |
 | `TestGridLayoutAndHitTest` | **PASS** | 0.00s |
@@ -43,8 +44,8 @@
 | `TestEditorExifPreserveStripAndBigEndianReset` | **PASS** | 0.00s |
 | `TestMediaFormatsAndNaturalSort` | **PASS** | 0.00s |
 | `TestMediaSourceFolderResortAndRefresh` | **PASS** | 0.01s |
-| `TestMediaSourceArchiveAndErrors` | **PASS** | 0.01s |
+| `TestMediaSourceArchiveAndErrors` | **PASS** | 0.02s |
 | `TestMediaLRUCacheOperations` | **PASS** | 0.00s |
 | `TestMediaParseExifEndiannessAndInvalid` | **PASS** | 0.00s |
-| `TestPipelineTransformAndFormatConversion` | **PASS** | 0.18s |
-| `TestPipelineRunBatchAndCancel` | **PASS** | 0.04s |
+| `TestPipelineTransformAndFormatConversion` | **PASS** | 0.23s |
+| `TestPipelineRunBatchAndCancel` | **PASS** | 0.05s |

@@ -17,6 +17,10 @@ const (
 	ActionZoomIn           Action = "zoom_in"
 	ActionZoomOut          Action = "zoom_out"
 	ActionFit              Action = "fit"
+	ActionFitWidth         Action = "fit_width"
+	ActionFitHeight        Action = "fit_height"
+	ActionFitCover         Action = "fit_cover"
+	ActionFitNoUpscale     Action = "fit_no_upscale"
 	ActionActualSize       Action = "actual_size"
 	ActionRotateCW         Action = "rotate_cw"
 	ActionRotateCCW        Action = "rotate_ccw"
@@ -58,7 +62,11 @@ var AllActions = []ActionInfo{
 
 	{ActionZoomIn, "表示", "ズームイン"},
 	{ActionZoomOut, "表示", "ズームアウト"},
-	{ActionFit, "表示", "ウィンドウにフィット"},
+	{ActionFit, "表示", "描画領域全体にフィット"},
+	{ActionFitWidth, "表示", "描画領域の幅にフィット"},
+	{ActionFitHeight, "表示", "描画領域の高さにフィット"},
+	{ActionFitCover, "表示", "描画領域を埋める (カバー)"},
+	{ActionFitNoUpscale, "表示", "縮小のみフィット (等倍上限)"},
 	{ActionActualSize, "表示", "実寸 (100%)"},
 	{ActionRotateCW, "表示", "右に90°回転"},
 	{ActionRotateCCW, "表示", "左に90°回転"},
@@ -117,6 +125,10 @@ func DefaultBindings() map[Action][]string {
 		ActionZoomIn:           {"+", "WheelUp"},
 		ActionZoomOut:          {"-", "WheelDown"},
 		ActionFit:              {"0"},
+		ActionFitWidth:         {},
+		ActionFitHeight:        {},
+		ActionFitCover:         {},
+		ActionFitNoUpscale:     {},
 		ActionActualSize:       {"1"},
 		ActionRotateCW:         {"R"},
 		ActionRotateCCW:        {"Shift+R"},

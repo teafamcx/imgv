@@ -354,7 +354,8 @@ extern "C" void imgv_show_context_menu(int x, int y,
                                        int show_checker,
                                        int smooth_scaling,
                                        int sort_by,
-                                       int sort_desc) {
+                                       int sort_desc,
+                                       int fit_kind) {
     if (!g_hwnd) return;
     HMENU menu = CreatePopupMenu();
     AppendMenuW(menu, MF_STRING, CMD_OPEN_FILE, L"ファイルを開く...\tCtrl+O");
@@ -378,6 +379,19 @@ extern "C" void imgv_show_context_menu(int x, int y,
     AppendMenuW(menu, MF_STRING | (show_checker ? MF_CHECKED : 0), CMD_TOGGLE_CHECKER, L"透過チェッカー背景\tB");
     AppendMenuW(menu, MF_STRING | (smooth_scaling ? MF_CHECKED : 0), CMD_TOGGLE_SMOOTH, L"滑らか補間\tS");
     AppendMenuW(menu, MF_STRING | (g_fullscreen ? MF_CHECKED : 0), CMD_TOGGLE_FULLSCREEN, L"全画面表示\tF");
+    AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
+
+    HMENU zoomMenu = CreatePopupMenu();
+    AppendMenuW(zoomMenu, MF_STRING | (fit_kind == 1 ? MF_CHECKED : 0), CMD_FIT_CONTAIN, L"描画領域全体にフィット\t0");
+    AppendMenuW(zoomMenu, MF_STRING | (fit_kind == 2 ? MF_CHECKED : 0), CMD_FIT_WIDTH, L"描画領域の幅にフィット");
+    AppendMenuW(zoomMenu, MF_STRING | (fit_kind == 3 ? MF_CHECKED : 0), CMD_FIT_HEIGHT, L"描画領域の高さにフィット");
+    AppendMenuW(zoomMenu, MF_STRING | (fit_kind == 4 ? MF_CHECKED : 0), CMD_FIT_COVER, L"描画領域を埋める (カバー)");
+    AppendMenuW(zoomMenu, MF_STRING | (fit_kind == 5 ? MF_CHECKED : 0), CMD_FIT_NO_UPSCALE, L"縮小のみフィット (等倍上限)");
+    AppendMenuW(zoomMenu, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(zoomMenu, MF_STRING, CMD_ACTUAL_SIZE, L"実寸 (100%)\t1");
+    AppendMenuW(zoomMenu, MF_STRING, CMD_ZOOM_IN, L"ズームイン\t+");
+    AppendMenuW(zoomMenu, MF_STRING, CMD_ZOOM_OUT, L"ズームアウト\t-");
+    AppendMenuW(menu, MF_POPUP, (UINT_PTR)zoomMenu, L"ズーム (描画領域基準)");
     AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
 
     HMENU sortMenu = CreatePopupMenu();

@@ -41,7 +41,8 @@ void imgv_show_context_menu(int x, int y,
                             int show_checker,
                             int smooth_scaling,
                             int sort_by,     // 0=name, 1=mtime, 2=size
-                            int sort_desc);
+                            int sort_desc,
+                            int fit_kind);   // 0=manual,1=contain,2=width,3=height,4=cover,5=no_upscale
 
 // WIC decode (from memory bytes; thread-safe when called with per-thread COM init)
 ImgvDecodedImage imgv_decode_memory(const void* data, int size, int max_side, int frame_index);
@@ -101,6 +102,14 @@ enum {
     CMD_SORT_MTIME = 1031,
     CMD_SORT_SIZE = 1032,
     CMD_SORT_DESC = 1033,
+    CMD_FIT_CONTAIN = 1050,
+    CMD_FIT_WIDTH = 1051,
+    CMD_FIT_HEIGHT = 1052,
+    CMD_FIT_COVER = 1053,
+    CMD_FIT_NO_UPSCALE = 1054,
+    CMD_ACTUAL_SIZE = 1055,
+    CMD_ZOOM_IN = 1056,
+    CMD_ZOOM_OUT = 1057,
     CMD_SETTINGS = 1040,
 };
 

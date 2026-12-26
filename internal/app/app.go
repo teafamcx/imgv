@@ -29,6 +29,13 @@ const (
 	infoPanelWidth  = 290
 	thumbMaxSide    = 160
 	thumbCacheMax   = 200
+
+	fitManual    = 0
+	fitContain   = 1
+	fitWidth     = 2
+	fitHeight    = 3
+	fitCover     = 4
+	fitNoUpscale = 5
 )
 
 type thumbResult struct {
@@ -57,6 +64,7 @@ type App struct {
 
 	// View transform
 	fitMode   bool
+	fitKind   int // 0=manual, 1=contain, 2=width, 3=height, 4=cover, 5=no_upscale
 	zoom      float32
 	panX      float32
 	panY      float32
@@ -105,6 +113,7 @@ func New() *App {
 		cfg:          config.Load(),
 		src:          &media.Source{},
 		fitMode:      true,
+		fitKind:      fitContain,
 		zoom:         1.0,
 		thumbPending: make(map[string]bool),
 		thumbReqCh:   make(chan media.Item, 64),
@@ -429,6 +438,7 @@ func (a *App) stepAnimation() {
 
 func (a *App) resetTransform() {
 	a.fitMode = true
+	a.fitKind = fitContain
 	a.zoom = 1.0
 	a.panX = 0
 	a.panY = 0
@@ -478,12 +488,30 @@ func (a *App) effectiveZoom() float32 {
 	}
 	sx := cw / iw
 	sy := ch / ih
-	z := sx
-	if sy < z {
+	var z float32
+	switch a.fitKind {
+	case fitWidth:
+		z = sx
+	case fitHeight:
 		z = sy
-	}
-	if z > 1.0 {
-		// Fit up to 100% by default for crispness if smaller? Keep scaling to window for predictable fit.
+	case fitCover:
+		z = sx
+		if sy > z {
+			z = sy
+		}
+	case fitNoUpscale:
+		z = sx
+		if sy < z {
+			z = sy
+		}
+		if z > 1.0 {
+			z = 1.0
+		}
+	default: // fitContain
+		z = sx
+		if sy < z {
+			z = sy
+		}
 	}
 	if z < 0.01 {
 		z = 0.01
@@ -513,6 +541,7 @@ func (a *App) zoomAt(factor float32, mx, my int) {
 	a.panY -= dy * (ratio - 1)
 	a.zoom = newZ
 	a.fitMode = false
+	a.fitKind = fitManual
 	native.RequestRepaint()
 }
 
@@ -699,6 +728,10 @@ func (a *App) onMouseButton(button int, down bool, x, y int, ctrl, shift, alt bo
 		}
 	case 1: // Right up -> context menu
 		if !down {
+			fk := a.fitKind
+			if !a.fitMode {
+				fk = fitManual
+			}
 			native.ShowContextMenu(x, y,
 				a.src.IsArchive(),
 				a.cfg.ShowFilmstrip,
@@ -707,6 +740,7 @@ func (a *App) onMouseButton(button int, down bool, x, y int, ctrl, shift, alt bo
 				a.cfg.SmoothScaling,
 				a.cfg.SortBy,
 				a.cfg.SortDesc,
+				fk,
 			)
 		}
 	case 2: // Middle
@@ -788,6 +822,22 @@ func (a *App) onCommand(id int) {
 		a.setSort("size", a.cfg.SortDesc)
 	case native.CmdSortDesc:
 		a.setSort(a.cfg.SortBy, !a.cfg.SortDesc)
+	case native.CmdFitContain:
+		a.executeAction(config.ActionFit, 0, 0)
+	case native.CmdFitWidth:
+		a.executeAction(config.ActionFitWidth, 0, 0)
+	case native.CmdFitHeight:
+		a.executeAction(config.ActionFitHeight, 0, 0)
+	case native.CmdFitCover:
+		a.executeAction(config.ActionFitCover, 0, 0)
+	case native.CmdFitNoUpscale:
+		a.executeAction(config.ActionFitNoUpscale, 0, 0)
+	case native.CmdActualSize:
+		a.executeAction(config.ActionActualSize, 0, 0)
+	case native.CmdZoomIn:
+		a.executeAction(config.ActionZoomIn, a.winW/2, a.winH/2)
+	case native.CmdZoomOut:
+		a.executeAction(config.ActionZoomOut, a.winW/2, a.winH/2)
 	case native.CmdSettings:
 		a.executeAction(config.ActionOpenSettings, 0, 0)
 	}
@@ -832,10 +882,32 @@ func (a *App) executeAction(act config.Action, mx, my int) {
 		a.zoomAt(1.0/float32(a.cfg.ZoomStep), mx, my)
 	case config.ActionFit:
 		a.fitMode = true
+		a.fitKind = fitContain
 		a.panX, a.panY = 0, 0
 		native.RequestRepaint()
+	case config.ActionFitWidth:
+		a.fitMode = true
+		a.fitKind = fitWidth
+		a.panX, a.panY = 0, 0
+		a.showToast("ズーム: 描画領域の幅にフィット")
+	case config.ActionFitHeight:
+		a.fitMode = true
+		a.fitKind = fitHeight
+		a.panX, a.panY = 0, 0
+		a.showToast("ズーム: 描画領域の高さにフィット")
+	case config.ActionFitCover:
+		a.fitMode = true
+		a.fitKind = fitCover
+		a.panX, a.panY = 0, 0
+		a.showToast("ズーム: 描画領域を埋める (カバー)")
+	case config.ActionFitNoUpscale:
+		a.fitMode = true
+		a.fitKind = fitNoUpscale
+		a.panX, a.panY = 0, 0
+		a.showToast("ズーム: 縮小のみフィット (等倍上限)")
 	case config.ActionActualSize:
 		a.fitMode = false
+		a.fitKind = fitManual
 		a.zoom = 1.0
 		a.panX, a.panY = 0, 0
 		native.RequestRepaint()

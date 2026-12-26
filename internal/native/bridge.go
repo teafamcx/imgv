@@ -34,6 +34,14 @@ const (
 	CmdSortMTime        = int(C.CMD_SORT_MTIME)
 	CmdSortSize         = int(C.CMD_SORT_SIZE)
 	CmdSortDesc         = int(C.CMD_SORT_DESC)
+	CmdFitContain       = int(C.CMD_FIT_CONTAIN)
+	CmdFitWidth         = int(C.CMD_FIT_WIDTH)
+	CmdFitHeight        = int(C.CMD_FIT_HEIGHT)
+	CmdFitCover         = int(C.CMD_FIT_COVER)
+	CmdFitNoUpscale     = int(C.CMD_FIT_NO_UPSCALE)
+	CmdActualSize       = int(C.CMD_ACTUAL_SIZE)
+	CmdZoomIn           = int(C.CMD_ZOOM_IN)
+	CmdZoomOut          = int(C.CMD_ZOOM_OUT)
 	CmdSettings         = int(C.CMD_SETTINGS)
 )
 
@@ -135,7 +143,7 @@ func GetHWND() uintptr { return uintptr(C.imgv_get_hwnd()) }
 func Quit() { C.imgv_quit() }
 
 // ShowContextMenu displays the native Win32 popup menu at client coordinates (x,y).
-func ShowContextMenu(x, y int, isArchive, showFilmstrip, showInfo, showChecker, smooth bool, sortBy string, sortDesc bool) {
+func ShowContextMenu(x, y int, isArchive, showFilmstrip, showInfo, showChecker, smooth bool, sortBy string, sortDesc bool, fitKind int) {
 	b := func(v bool) C.int {
 		if v {
 			return 1
@@ -149,7 +157,7 @@ func ShowContextMenu(x, y int, isArchive, showFilmstrip, showInfo, showChecker, 
 	case "size":
 		sb = 2
 	}
-	C.imgv_show_context_menu(C.int(x), C.int(y), b(isArchive), b(showFilmstrip), b(showInfo), b(showChecker), b(smooth), C.int(sb), b(sortDesc))
+	C.imgv_show_context_menu(C.int(x), C.int(y), b(isArchive), b(showFilmstrip), b(showInfo), b(showChecker), b(smooth), C.int(sb), b(sortDesc), C.int(fitKind))
 }
 
 // DecodeMemory decodes image bytes with WIC. maxSide=0 keeps full resolution.

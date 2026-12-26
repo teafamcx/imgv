@@ -79,6 +79,43 @@ func TestEffectiveZoomAndRotation(t *testing.T) {
 	}
 }
 
+func TestEffectiveZoomFitModes(t *testing.T) {
+	a := New()
+	a.winW, a.winH = 1000, 600
+	a.cfg.ShowFilmstrip = false
+	a.cfg.ShowInfo = false
+	a.curW, a.curH = 500, 1000
+	a.fitMode = true
+	a.rotateDeg = 0
+
+	// Width fit: 1000 / 500 = 2.0
+	a.fitKind = fitWidth
+	if z := a.effectiveZoom(); math.Abs(float64(z-2.0)) > 1e-4 {
+		t.Fatalf("fitWidth: got %v, want 2.0", z)
+	}
+	// Height fit: 600 / 1000 = 0.6
+	a.fitKind = fitHeight
+	if z := a.effectiveZoom(); math.Abs(float64(z-0.6)) > 1e-4 {
+		t.Fatalf("fitHeight: got %v, want 0.6", z)
+	}
+	// Cover: max(2.0, 0.6) = 2.0
+	a.fitKind = fitCover
+	if z := a.effectiveZoom(); math.Abs(float64(z-2.0)) > 1e-4 {
+		t.Fatalf("fitCover: got %v, want 2.0", z)
+	}
+	// No upscale: small image stays at 1.0
+	a.curW, a.curH = 200, 100
+	a.fitKind = fitNoUpscale
+	if z := a.effectiveZoom(); math.Abs(float64(z-1.0)) > 1e-4 {
+		t.Fatalf("fitNoUpscale (small): got %v, want 1.0", z)
+	}
+	// No upscale: large image shrinks to fit (500 / 1000 = 0.5)
+	a.curW, a.curH = 2000, 1200
+	if z := a.effectiveZoom(); math.Abs(float64(z-0.5)) > 1e-4 {
+		t.Fatalf("fitNoUpscale (large): got %v, want 0.5", z)
+	}
+}
+
 func TestZoomAtAndClamping(t *testing.T) {
 	a := New()
 	a.winW, a.winH = 800, 600
