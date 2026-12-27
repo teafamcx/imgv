@@ -21,6 +21,11 @@
     <ui:WixUI Id="WixUI_FeatureTree" />
     <WixVariable Id="WixUILicenseRtf" Value="$(var.RepoRoot)\installer\LICENSE.rtf" />
 
+    <!-- Application icons -->
+    <Icon Id="ImgvIcon.ico" SourceFile="$(var.RepoRoot)\assets\imgv.ico" />
+    <Icon Id="ImgvEditIcon.ico" SourceFile="$(var.RepoRoot)\assets\imgv-edit.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ImgvIcon.ico" />
+
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsFolder" Name="Programs">
         <Directory Id="INSTALLDIR" Name="imgv" />
@@ -61,12 +66,14 @@
                   Name="imgv"
                   Description="軽量ネイティブイメージビューア"
                   Target="[INSTALLDIR]imgv.exe"
-                  WorkingDirectory="INSTALLDIR" />
+                  WorkingDirectory="INSTALLDIR"
+                  Icon="ImgvIcon.ico" />
         <Shortcut Id="ScImgvEdit"
                   Name="imgv-edit"
                   Description="トリミング・リサイズ・形式変換ツール"
                   Target="[INSTALLDIR]imgv-edit.exe"
-                  WorkingDirectory="INSTALLDIR" />
+                  WorkingDirectory="INSTALLDIR"
+                  Icon="ImgvEditIcon.ico" />
         <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
         <RegistryValue Root="HKCU" Key="Software\imgv" Name="StartMenuShortcuts" Type="integer" Value="1" KeyPath="yes" />
       </Component>
