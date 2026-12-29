@@ -90,7 +90,9 @@ type App struct {
 	wheelAccum int
 
 	// Toast notification
-	toastText string
+	toastText     string
+	wrapNextArmed bool
+	wrapPrevArmed bool
 
 	// Caches & workers
 	thumbCache   *media.LRUCache[string, native.Bitmap]
@@ -338,6 +340,8 @@ func (a *App) preloadNeighbors(idx int) {
 }
 
 func (a *App) loadIndex(idx int) {
+	a.wrapNextArmed = false
+	a.wrapPrevArmed = false
 	count := a.src.Count()
 	if count == 0 {
 		a.clearCurrentImage()
@@ -590,6 +594,8 @@ func (a *App) onTimer(id int) {
 	case timerToastID:
 		native.KillTimer(timerToastID)
 		a.toastText = ""
+		a.wrapNextArmed = false
+		a.wrapPrevArmed = false
 		native.RequestRepaint()
 	}
 }
@@ -861,12 +867,38 @@ func (a *App) executeAction(act config.Action, mx, my int) {
 	hwnd := native.GetHWND()
 	switch act {
 	case config.ActionPrevImage:
-		if a.src.Count() > 0 && a.index > 0 {
-			a.loadIndex(a.index - 1)
+		a.wrapNextArmed = false
+		if a.src.Count() > 0 {
+			if a.index > 0 {
+				a.wrapPrevArmed = false
+				a.loadIndex(a.index - 1)
+			} else if a.src.Count() > 1 {
+				if a.wrapPrevArmed {
+					a.wrapPrevArmed = false
+					a.loadIndex(a.src.Count() - 1)
+					a.showToast("最後の画像に移動しました")
+				} else {
+					a.wrapPrevArmed = true
+					a.showToast("最初の画像です。もう一度入力すると最後の画像に移動します")
+				}
+			}
 		}
 	case config.ActionNextImage:
-		if a.src.Count() > 0 && a.index < a.src.Count()-1 {
-			a.loadIndex(a.index + 1)
+		a.wrapPrevArmed = false
+		if a.src.Count() > 0 {
+			if a.index < a.src.Count()-1 {
+				a.wrapNextArmed = false
+				a.loadIndex(a.index + 1)
+			} else if a.src.Count() > 1 {
+				if a.wrapNextArmed {
+					a.wrapNextArmed = false
+					a.loadIndex(0)
+					a.showToast("最初の画像に戻りました")
+				} else {
+					a.wrapNextArmed = true
+					a.showToast("最後の画像です。もう一度入力すると最初の画像に戻ります")
+				}
+			}
 		}
 	case config.ActionFirstImage:
 		if a.src.Count() > 0 {

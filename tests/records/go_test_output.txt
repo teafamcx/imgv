@@ -12,16 +12,18 @@
 --- PASS: TestGridLayoutAndHitTest (0.00s)
 === RUN   TestFormatBytesAndResetTransform
 --- PASS: TestFormatBytesAndResetTransform (0.00s)
+=== RUN   TestWrapToFirstConfirmation
+--- PASS: TestWrapToFirstConfirmation (0.00s)
 PASS
-ok  	imgv/internal/app	0.490s
+ok  	imgv/internal/app	0.460s
 === RUN   TestNormalizeTrigger
 --- PASS: TestNormalizeTrigger (0.00s)
 === RUN   TestResolveAndConflicts
 --- PASS: TestResolveAndConflicts (0.00s)
 === RUN   TestSaveAndLoad
---- PASS: TestSaveAndLoad (0.01s)
+--- PASS: TestSaveAndLoad (0.00s)
 PASS
-ok  	imgv/internal/config	0.229s
+ok  	imgv/internal/config	0.380s
 === RUN   TestComputeResizeDimensions
 --- PASS: TestComputeResizeDimensions (0.00s)
 === RUN   TestComputeOutputPath
@@ -29,15 +31,15 @@ ok  	imgv/internal/config	0.229s
 === RUN   TestJPEGExifStripAndInject
 --- PASS: TestJPEGExifStripAndInject (0.00s)
 PASS
-ok  	imgv/internal/editor	0.411s
+ok  	imgv/internal/editor	0.207s
 === RUN   TestNaturalLess
 --- PASS: TestNaturalLess (0.00s)
 === RUN   TestOpenArchiveOnDemand
---- PASS: TestOpenArchiveOnDemand (0.01s)
+--- PASS: TestOpenArchiveOnDemand (0.00s)
 === RUN   TestLRUCacheEviction
 --- PASS: TestLRUCacheEviction (0.00s)
 PASS
-ok  	imgv/internal/media	0.186s
+ok  	imgv/internal/media	0.321s
 ?   	imgv/internal/native	[no test files]
 ?   	imgv/internal/winutil	[no test files]
 === RUN   TestConfigNormalizeAndAliases
@@ -59,14 +61,14 @@ ok  	imgv/internal/media	0.186s
 === RUN   TestMediaSourceFolderResortAndRefresh
 --- PASS: TestMediaSourceFolderResortAndRefresh (0.01s)
 === RUN   TestMediaSourceArchiveAndErrors
---- PASS: TestMediaSourceArchiveAndErrors (0.02s)
+--- PASS: TestMediaSourceArchiveAndErrors (0.01s)
 === RUN   TestMediaLRUCacheOperations
 --- PASS: TestMediaLRUCacheOperations (0.00s)
 === RUN   TestMediaParseExifEndiannessAndInvalid
 --- PASS: TestMediaParseExifEndiannessAndInvalid (0.00s)
 === RUN   TestPipelineTransformAndFormatConversion
---- PASS: TestPipelineTransformAndFormatConversion (0.23s)
+--- PASS: TestPipelineTransformAndFormatConversion (0.17s)
 === RUN   TestPipelineRunBatchAndCancel
---- PASS: TestPipelineRunBatchAndCancel (0.05s)
+--- PASS: TestPipelineRunBatchAndCancel (0.04s)
 PASS
-ok  	imgv/tests	0.783s
+ok  	imgv/tests	0.628s

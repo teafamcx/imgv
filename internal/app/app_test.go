@@ -5,6 +5,7 @@ import (
 	"math"
 	"testing"
 
+	"imgv/internal/config"
 	"imgv/internal/media"
 )
 
@@ -230,5 +231,67 @@ func TestFormatBytesAndResetTransform(t *testing.T) {
 	a.resetTransform()
 	if !a.fitMode || a.zoom != 1.0 || a.panX != 0 || a.panY != 0 || a.rotateDeg != 0 || a.flipH || a.flipV {
 		t.Fatalf("resetTransform did not clear state properly")
+	}
+}
+
+func TestWrapToFirstConfirmation(t *testing.T) {
+	a := New()
+	a.src.Items = makeDummyItems(3)
+	a.index = 2 // last image
+
+	// First "next" arms confirmation and stays on last image.
+	a.executeAction(config.ActionNextImage, 0, 0)
+	if !a.wrapNextArmed || a.index != 2 {
+		t.Fatalf("expected wrapNextArmed=true and index=2, got armed=%v idx=%d", a.wrapNextArmed, a.index)
+	}
+	if a.toastText == "" {
+		t.Fatal("expected confirmation toast message")
+	}
+
+	// Second "next" wraps to index 0 and clears arm flag.
+	a.executeAction(config.ActionNextImage, 0, 0)
+	if a.wrapNextArmed || a.index != 0 {
+		t.Fatalf("expected wrapNextArmed=false and index=0, got armed=%v idx=%d", a.wrapNextArmed, a.index)
+	}
+
+	// Reverse direction: first "prev" on index 0 arms confirmation and stays.
+	a.src.Items = makeDummyItems(3)
+	a.index = 0
+	a.executeAction(config.ActionPrevImage, 0, 0)
+	if !a.wrapPrevArmed || a.index != 0 {
+		t.Fatalf("expected wrapPrevArmed=true and index=0, got armed=%v idx=%d", a.wrapPrevArmed, a.index)
+	}
+	if a.toastText == "" {
+		t.Fatal("expected confirmation toast message for prev wrap")
+	}
+
+	// Second "prev" wraps to last image (index 2).
+	a.executeAction(config.ActionPrevImage, 0, 0)
+	if a.wrapPrevArmed || a.index != 2 {
+		t.Fatalf("expected wrapPrevArmed=false and index=2, got armed=%v idx=%d", a.wrapPrevArmed, a.index)
+	}
+
+	// Switching direction disarms previous wrap flag.
+	a.executeAction(config.ActionNextImage, 0, 0) // arms next
+	a.executeAction(config.ActionPrevImage, 0, 0) // moves prev, disarms next
+	if a.wrapNextArmed {
+		t.Fatal("expected ActionPrevImage to disarm wrapNextArmed")
+	}
+
+	// Timer expiry clears both confirmation states.
+	a.index = 0
+	a.executeAction(config.ActionPrevImage, 0, 0)
+	a.onTimer(timerToastID)
+	if a.wrapPrevArmed || a.wrapNextArmed {
+		t.Fatal("expected toast timer to disarm wrap flags")
+	}
+
+	// Single image should not arm wrap in either direction.
+	a.src.Items = makeDummyItems(1)
+	a.index = 0
+	a.executeAction(config.ActionNextImage, 0, 0)
+	a.executeAction(config.ActionPrevImage, 0, 0)
+	if a.wrapNextArmed || a.wrapPrevArmed {
+		t.Fatal("single image should not arm wrap flags")
 	}
 }
