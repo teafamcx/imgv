@@ -17,6 +17,7 @@ import (
 	"imgv/internal/config"
 	"imgv/internal/media"
 	"imgv/internal/native"
+	"imgv/internal/version"
 	"imgv/internal/winutil"
 )
 
@@ -150,7 +151,7 @@ func (a *App) Run(initialPath string) int {
 		OnCommand:     a.onCommand,
 	})
 
-	if native.CreateWindow("imgv - 軽量イメージビューア", 1200, 820) != 0 {
+	if native.CreateWindow(fmt.Sprintf("imgv v%s - 軽量イメージビューア", version.Version), 1200, 820) != 0 {
 		return 1
 	}
 	a.winW, a.winH = native.GetClientSize()
@@ -453,14 +454,14 @@ func (a *App) resetTransform() {
 
 func (a *App) updateTitle() {
 	if a.src.Count() == 0 {
-		native.SetTitle("imgv - 軽量イメージビューア")
+		native.SetTitle(fmt.Sprintf("imgv v%s - 軽量イメージビューア", version.Version))
 		return
 	}
 	prefix := ""
 	if a.curItem.IsArchive {
 		prefix = "[" + filepath.Base(a.curItem.ArchivePath) + "] "
 	}
-	native.SetTitle(fmt.Sprintf("%s%s (%d/%d) - imgv", prefix, a.curItem.Name, a.index+1, a.src.Count()))
+	native.SetTitle(fmt.Sprintf("%s%s (%d/%d) - imgv v%s", prefix, a.curItem.Name, a.index+1, a.src.Count(), version.Version))
 }
 
 func (a *App) canvasRect() (x, y, w, h float32) {

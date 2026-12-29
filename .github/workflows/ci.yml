@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "MSI version number (e.g. 0.1.0)"
-        required: true
-        default: "0.1.0"
+        description: "MSI version number (blank uses VERSION file)"
+        required: false
+        default: ""
         type: string
 
 permissions:
@@ -76,10 +76,20 @@ jobs:
           go test -v -count=1 ./internal/... ./tests/... | Tee-Object -FilePath go_test_output.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Resolve version
+        id: ver
+        run: |
+          $v = "${{ inputs.version }}".Trim()
+          if ([string]::IsNullOrWhiteSpace($v)) {
+            $v = (Get-Content -Path "VERSION" -Raw).Trim()
+          }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "Resolved version: $v"
+
       - name: Build executables and MSI installer
         run: |
           $env:CGO_ENABLED = "1"
-          pwsh -NoProfile -ExecutionPolicy Bypass -File installer\build_msi.ps1 -Version "${{ inputs.version }}" -SkipTests
+          pwsh -NoProfile -ExecutionPolicy Bypass -File installer\build_msi.ps1 -Version "${{ steps.ver.outputs.version }}" -SkipTests
 
       - name: Verify no MinGW runtime DLL dependencies
         run: |
@@ -98,11 +108,11 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: imgv-${{ inputs.version }}-win-x64
+          name: imgv-${{ steps.ver.outputs.version }}-win-x64
           retention-days: 30
           path: |
             imgv.exe
             imgv-edit.exe
-            dist/imgv-${{ inputs.version }}-x64.msi
-            dist/imgv-${{ inputs.version }}-x64.msi.sha256
+            dist/imgv-${{ steps.ver.outputs.version }}-x64.msi
+            dist/imgv-${{ steps.ver.outputs.version }}-x64.msi.sha256
             go_test_output.txt

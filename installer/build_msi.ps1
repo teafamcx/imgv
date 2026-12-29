@@ -1,6 +1,6 @@
 # Generated with AI assistance (Gemini Helium (Medium)).
 param(
-    [string]$Version = "0.1.0",
+    [string]$Version = "",
     [switch]$SkipTests,
     [switch]$SkipGoBuild
 )
@@ -8,6 +8,13 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($Version)) {
+    $verFile = Join-Path $repoRoot "VERSION"
+    if (-not (Test-Path $verFile)) { throw "VERSION file not found: $verFile" }
+    $Version = (Get-Content -Path $verFile -Raw).Trim()
+}
+if ([string]::IsNullOrWhiteSpace($Version)) { throw "Version is empty." }
+
 $distDir = Join-Path $repoRoot "dist"
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 
@@ -24,10 +31,11 @@ try {
     }
 
     if (-not $SkipGoBuild) {
-        Write-Host "[2/4] Building imgv.exe and imgv-edit.exe..."
-        go build -ldflags="-H=windowsgui -s -w" -o (Join-Path $repoRoot "imgv.exe") .
+        Write-Host "[2/4] Building imgv.exe and imgv-edit.exe (v$Version)..."
+        $ldflags = "-H=windowsgui -s -w -X imgv/internal/version.Version=$Version"
+        & go build "-ldflags=$ldflags" -o (Join-Path $repoRoot "imgv.exe") .
         if ($LASTEXITCODE -ne 0) { throw "Failed to build imgv.exe" }
-        go build -ldflags="-H=windowsgui -s -w" -o (Join-Path $repoRoot "imgv-edit.exe") ./cmd/imgv-edit
+        & go build "-ldflags=$ldflags" -o (Join-Path $repoRoot "imgv-edit.exe") ./cmd/imgv-edit
         if ($LASTEXITCODE -ne 0) { throw "Failed to build imgv-edit.exe" }
     }
 

@@ -44,7 +44,9 @@ go build -ldflags="-H=windowsgui -s -w" -o imgv-edit.exe ./cmd/imgv-edit
 dotnet tool install --global wix --version 5.0.2
 wix extension add -g WixToolset.UI.wixext/5.0.2
 
-# ビルド（dist/imgv-<version>-x64.msi と .sha256 を出力）
-pwsh -NoProfile -ExecutionPolicy Bypass -File installer\build_msi.ps1 -Version 0.1.0
+# ビルド（VERSION ファイルの番号を自動適用して dist/imgv-<version>-x64.msi と .sha256 を出力）
+pwsh -NoProfile -ExecutionPolicy Bypass -File installer\build_msi.ps1
 ```
+
+バージョンを更新するときはリポジトリルートの [VERSION](VERSION) ファイルを書き換えてからビルドすると、アプリタイトル（`imgv` / `imgv-edit`）・MSI パッケージ・GitHub Actions CI のすべてに一括反映されます。
 

@@ -15,6 +15,7 @@ import (
 	"unsafe"
 
 	"imgv/internal/media"
+	"imgv/internal/version"
 	"imgv/internal/winutil"
 )
 
@@ -80,7 +81,7 @@ func Run(lc LaunchConfig) int {
 	}
 	writeFixedC(&initSt.suffix[0], 128, "_edited")
 
-	title := C.CString("imgv-edit - トリミング・リサイズ・形式変換")
+	title := C.CString(fmt.Sprintf("imgv-edit v%s - トリミング・リサイズ・形式変換", version.Version))
 	defer C.free(unsafe.Pointer(title))
 	if C.imgv_edit_ui_init(title, 1220, 780, &initSt) != 0 {
 		return 1
